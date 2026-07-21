@@ -1,0 +1,52 @@
+server:
+  port: 8000
+
+spring:
+  datasource:
+    url: jdbc:mysql://host.docker.internal:3307/test?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${DB_PASSWORD:local@123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: host.docker.internal
+      port: 6380
+      database: 0
+      password: ${REDIS_PASSWORD:local@123}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          enabled: true
+          max-active: 8
+          max-idle: 4
+          min-idle: 0
+
+sa-token:
+  token-name: token
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: true
+  max-try-times: 5
+  try-count-timeout: 300
+
+logging:
+  level:
+    com.example: debug
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+app:
+  schedule:
+    cleanup-tokens-cron: 0 0 3 * * ?
+    cleanup-logs-cron: 0 0 4 * * ?

@@ -1,0 +1,5 @@
+.idea
+*.iml
+*.md
+logs
+sql_role2_permissions.sql

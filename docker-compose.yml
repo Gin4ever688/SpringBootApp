@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: springboot-app
+    ports:
+      - "8001:8000"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DB_PASSWORD=local@123
+      - REDIS_PASSWORD=local@123
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
